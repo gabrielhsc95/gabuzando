@@ -1,11 +1,33 @@
 {
     "jobs": [
+	{
+	   "title": {
+                "en": "Quantitative Researcher (Senior Associate)",
+                "pt": "Pesquisador Quantitativo (Associado Sênior)"
+            },
+            "dates": "Mar. 2026 – Sep. 2026",
+            "company": "MSCI",
+            "location": {
+                "en": "São Paulo, São Paulo, Brazil",
+                "pt": "São Paulo, São Paulo, Brasil"
+            },
+            "items": [
+                {
+                  "en": "Architected a Prefect-based DAG engine for large-scale, long-time-series factor model calculations, enabling cross-model node sharing and efficient caching.",
+                  "pt": "Arquitetei um motor DAG baseado em Prefect para o calculo de modelos financieos de larga escalda, series temporais longas, permitindo a compartilhação de nós e cache eficiente."
+                },
+                {
+                  "en":"Built an agentic development workflow, directing coding agents in a structured harness with minimal manual intervention while owning architecture and quality.",
+                  "pt": "Construi um processo de agente de desenvolvimento, direcionando agentes de código em um arreio estruturado com intervenção manuall mínima, mas antendo boa arquitetura e qualidade."
+                }
+	    ]
+	},
         {
             "title": {
                 "en": "Quantitative Researcher (Senior Associate)",
                 "pt": "Pesquisador Quantitativo (Associado Sênior)"
             },
-            "dates": "Aug. 2024 – Present",
+            "dates": "Aug. 2024 – Feb 2026",
             "company": "MSCI",
             "location": {
                 "en": "Norman, Oklahoma, United States",

@@ -1,9 +1,9 @@
-use yew::prelude::*;
-use crate::components::window::WindowProps;
-use crate::components::loading::Loading;
-use crate::hooks::{use_fetch, FetchState};
-use crate::types::{ExperienceContent, EducationContent, SkillsContent, AdditionalInfoContent};
 use crate::components::language_context::use_language;
+use crate::components::loading::Loading;
+use crate::components::window::WindowProps;
+use crate::hooks::{FetchState, use_fetch};
+use crate::types::{AdditionalInfoContent, EducationContent, ExperienceContent, SkillsContent};
+use yew::prelude::*;
 
 #[function_component(ExperienceLoader)]
 pub fn experience_loader() -> Html {
@@ -17,7 +17,7 @@ pub fn experience_loader() -> Html {
                     <div class="cv-item">
                         <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
                             <div><b>{ job.title.get(language) }</b></div>
-                            <div>{&job.dates}</div>
+                            <div style ="padding-left: 10px">{&job.dates}</div>
                         </div>
                         <p><i>{&job.company}</i></p>
                         <p>{ job.location.get(language) }</p>
