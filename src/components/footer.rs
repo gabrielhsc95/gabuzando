@@ -1,11 +1,11 @@
-use yew::prelude::*;
-use crate::types::Language;
-use crate::components::language_context::use_language;
 use crate::components::bongo_cat::BongoCat;
+use crate::components::language_context::use_language;
 use crate::components::loading::Loading;
-use serde::Deserialize;
+use crate::types::Language;
 use gloo_net::http::Request;
+use serde::Deserialize;
 use wasm_bindgen_futures::spawn_local;
+use yew::prelude::*;
 
 #[derive(Clone, PartialEq, Deserialize)]
 struct GitHubCommit {
@@ -87,7 +87,7 @@ pub fn footer() -> Html {
                     {"2026 - Gabriel Cardoso"}
                 </div>
             </div>
-            
+
             <div class="footer-right">
                 <div class="language-status" onclick={toggle_menu}>
                     <span class="lang-icon">{"🌐"}</span>

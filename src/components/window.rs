@@ -1,6 +1,6 @@
+use log::info;
 use web_sys::{Element, PointerEvent, wasm_bindgen::JsCast};
 use yew::prelude::*;
-use log::info;
 
 #[derive(Clone, PartialEq, Debug)]
 pub struct WindowState {
@@ -37,7 +37,7 @@ pub struct WindowProps {
     pub y: f64,
     pub width: f64,
     pub height: f64,
-    
+
     #[prop_or(10.0)]
     pub buffer: f64,
 
@@ -70,10 +70,10 @@ pub fn window_widget(props: &WindowProps) -> Html {
     let drag = use_state(|| None::<(i32, i32)>);
     let resizing = use_state(|| None::<ResizeDirection>);
     let resize_start_pos = use_state(|| None::<(i32, i32)>);
-    
+
     // Internal state fallback if not controlled (or initial values)
     // To support smooth transition, we can use use_state to store the *current* visual state
-    // and useEffect to sync with props if props change? 
+    // and useEffect to sync with props if props change?
     // Or just derive directly. If we derive directly, re-renders are instant.
 
     let current_state = props.state.clone().unwrap_or_else(|| WindowState {
@@ -152,20 +152,24 @@ pub fn window_widget(props: &WindowProps) -> Html {
         let current_state = current_state.clone();
         let emit_change = emit_change.clone();
         let buffer = props.buffer;
-        
+
         Callback::from(move |e: PointerEvent| {
             if let Some((initial_x, initial_y)) = *drag {
                 let mouse_x = e.client_x();
                 let mouse_y = e.client_y();
                 let delta_x_px = mouse_x - initial_x;
                 let delta_y_px = mouse_y - initial_y;
-                
+
                 if let Some(window) = web_sys::window() {
-                    if let (Ok(inner_width), Ok(inner_height)) = (window.inner_width(), window.inner_height()) {
-                         if let (Some(width_px), Some(height_px)) = (inner_width.as_f64(), inner_height.as_f64()) {
+                    if let (Ok(inner_width), Ok(inner_height)) =
+                        (window.inner_width(), window.inner_height())
+                    {
+                        if let (Some(width_px), Some(height_px)) =
+                            (inner_width.as_f64(), inner_height.as_f64())
+                        {
                             let delta_x_p = (delta_x_px as f64 / width_px) * 100.0;
                             let delta_y_p = (delta_y_px as f64 / height_px) * 100.0;
-                            
+
                             let mut new_x = current_state.x + delta_x_p;
                             let mut new_y = current_state.y + delta_y_p;
 
@@ -173,29 +177,44 @@ pub fn window_widget(props: &WindowProps) -> Html {
                             let buffer_px = buffer;
                             let header_h_px = 85.0;
                             let footer_h_px = 30.0;
-                            
+
                             let buffer_x_p = (buffer_px / width_px) * 100.0;
                             let buffer_y_p = (buffer_px / height_px) * 100.0;
 
-                            let current_w_p = if current_state.is_minimized { 15.0 } else { current_state.width };
-                            let current_h_p = if current_state.is_minimized { 
-                                (37.0 / height_px) * 100.0 
-                            } else { 
-                                current_state.height 
+                            let current_w_p = if current_state.is_minimized {
+                                15.0
+                            } else {
+                                current_state.width
+                            };
+                            let current_h_p = if current_state.is_minimized {
+                                (37.0 / height_px) * 100.0
+                            } else {
+                                current_state.height
                             };
 
                             let min_x = buffer_x_p;
                             let max_x = 100.0 - buffer_x_p - current_w_p;
-                            
+
                             let min_y = (header_h_px / height_px * 100.0) + buffer_y_p;
-                            let max_y = 100.0 - (footer_h_px / height_px * 100.0) - buffer_y_p - current_h_p;
+                            let max_y = 100.0
+                                - (footer_h_px / height_px * 100.0)
+                                - buffer_y_p
+                                - current_h_p;
 
-                            if new_x < min_x { new_x = min_x; }
-                            if new_x > max_x { new_x = max_x; }
-                            if new_y < min_y { new_y = min_y; }
-                            if new_y > max_y { new_y = max_y; }
+                            if new_x < min_x {
+                                new_x = min_x;
+                            }
+                            if new_x > max_x {
+                                new_x = max_x;
+                            }
+                            if new_y < min_y {
+                                new_y = min_y;
+                            }
+                            if new_y > max_y {
+                                new_y = max_y;
+                            }
 
-                            // NOTE: We do NOT set drag here because props update is async. 
+                            // NOTE: We do NOT set drag here because props update is async.
                             // But we need smooth dragging.
                             // Issue: If we rely on props update roundtrip, drag might lag.
                             // Solution: Keep using local state for drag offset?
@@ -203,14 +222,14 @@ pub fn window_widget(props: &WindowProps) -> Html {
                             // For this specific task, let's try direct emit. If laggy, we might need a hybrid approach.
                             // IMPORTANT: to keep drag consistent we should probably update drag origin to current mouse
                             // but ONLY if we emit.
-                            
+
                             drag.set(Some((mouse_x, mouse_y)));
-                            
+
                             let mut s = current_state.clone();
                             s.x = new_x;
                             s.y = new_y;
                             emit_change.emit(s);
-                         } 
+                        }
                     }
                 }
             }
@@ -236,7 +255,7 @@ pub fn window_widget(props: &WindowProps) -> Html {
         let resizing = resizing.clone();
         let resize_start_pos = resize_start_pos.clone();
         let body_style = body_style.clone();
-        
+
         Callback::from(move |e: PointerEvent| {
             e.prevent_default();
             e.stop_propagation();
@@ -267,9 +286,12 @@ pub fn window_widget(props: &WindowProps) -> Html {
                     let delta_y_px = mouse_y - start_y;
 
                     if let Some(window) = web_sys::window() {
-                        if let (Ok(inner_width_val), Ok(inner_height_val)) = (window.inner_width(), window.inner_height()) {
-                            if let (Some(viewport_w), Some(viewport_h)) = (inner_width_val.as_f64(), inner_height_val.as_f64()) {
-                                
+                        if let (Ok(inner_width_val), Ok(inner_height_val)) =
+                            (window.inner_width(), window.inner_height())
+                        {
+                            if let (Some(viewport_w), Some(viewport_h)) =
+                                (inner_width_val.as_f64(), inner_height_val.as_f64())
+                            {
                                 let delta_x_p = (delta_x_px as f64 / viewport_w) * 100.0;
                                 let delta_y_p = (delta_y_px as f64 / viewport_h) * 100.0;
 
@@ -277,7 +299,7 @@ pub fn window_widget(props: &WindowProps) -> Html {
                                 let buffer_px = buffer;
                                 let header_h_px = 85.0;
                                 let footer_h_px = 30.0;
-                                
+
                                 let buffer_x_p = (buffer_px / viewport_w) * 100.0;
                                 let buffer_y_p = (buffer_px / viewport_h) * 100.0;
                                 let header_h_p = (header_h_px / viewport_h) * 100.0;
@@ -300,14 +322,14 @@ pub fn window_widget(props: &WindowProps) -> Html {
                                         if new_x + new_w > max_x_bound {
                                             new_w = max_x_bound - new_x;
                                         }
-                                    },
+                                    }
                                     ResizeDirection::Bottom => {
                                         new_h = current_state.height + delta_y_p;
                                         // Clamp Bottom
                                         if new_y + new_h > max_y_bound {
                                             new_h = max_y_bound - new_y;
                                         }
-                                    },
+                                    }
                                     ResizeDirection::Left => {
                                         new_x = current_state.x + delta_x_p;
                                         new_w = current_state.width - delta_x_p;
@@ -317,7 +339,7 @@ pub fn window_widget(props: &WindowProps) -> Html {
                                             new_x = min_x_bound;
                                             new_w -= diff;
                                         }
-                                    },
+                                    }
                                     ResizeDirection::Top => {
                                         new_y = current_state.y + delta_y_p;
                                         new_h = current_state.height - delta_y_p;
@@ -327,13 +349,17 @@ pub fn window_widget(props: &WindowProps) -> Html {
                                             new_y = min_y_bound;
                                             new_h -= diff;
                                         }
-                                    },
+                                    }
                                     ResizeDirection::BottomRight => {
                                         new_w = current_state.width + delta_x_p;
                                         new_h = current_state.height + delta_y_p;
-                                        if new_x + new_w > max_x_bound { new_w = max_x_bound - new_x; }
-                                        if new_y + new_h > max_y_bound { new_h = max_y_bound - new_y; }
-                                    },
+                                        if new_x + new_w > max_x_bound {
+                                            new_w = max_x_bound - new_x;
+                                        }
+                                        if new_y + new_h > max_y_bound {
+                                            new_h = max_y_bound - new_y;
+                                        }
+                                    }
                                     ResizeDirection::BottomLeft => {
                                         new_x = current_state.x + delta_x_p;
                                         new_w = current_state.width - delta_x_p;
@@ -343,8 +369,10 @@ pub fn window_widget(props: &WindowProps) -> Html {
                                             new_x = min_x_bound;
                                             new_w -= diff;
                                         }
-                                        if new_y + new_h > max_y_bound { new_h = max_y_bound - new_y; }
-                                    },
+                                        if new_y + new_h > max_y_bound {
+                                            new_h = max_y_bound - new_y;
+                                        }
+                                    }
                                     ResizeDirection::TopRight => {
                                         new_y = current_state.y + delta_y_p;
                                         new_h = current_state.height - delta_y_p;
@@ -354,8 +382,10 @@ pub fn window_widget(props: &WindowProps) -> Html {
                                             new_y = min_y_bound;
                                             new_h -= diff;
                                         }
-                                        if new_x + new_w > max_x_bound { new_w = max_x_bound - new_x; }
-                                    },
+                                        if new_x + new_w > max_x_bound {
+                                            new_w = max_x_bound - new_x;
+                                        }
+                                    }
                                     ResizeDirection::TopLeft => {
                                         new_x = current_state.x + delta_x_p;
                                         new_w = current_state.width - delta_x_p;
@@ -371,28 +401,38 @@ pub fn window_widget(props: &WindowProps) -> Html {
                                             new_y = min_y_bound;
                                             new_h -= diff;
                                         }
-                                    },
+                                    }
                                 }
 
                                 // Minimum size constraints (e.g. 5% width, 5% height or pixel equivalent)
                                 let min_w_p = (300.0 / viewport_w) * 100.0; // 300px min width
                                 let min_h_p = (150.0 / viewport_h) * 100.0; // 150px min height
-                                
-                                if new_w < min_w_p { 
-                                    if matches!(direction, ResizeDirection::Left | ResizeDirection::TopLeft | ResizeDirection::BottomLeft) {
+
+                                if new_w < min_w_p {
+                                    if matches!(
+                                        direction,
+                                        ResizeDirection::Left
+                                            | ResizeDirection::TopLeft
+                                            | ResizeDirection::BottomLeft
+                                    ) {
                                         new_x = current_state.x + (current_state.width - min_w_p);
                                     }
-                                    new_w = min_w_p; 
+                                    new_w = min_w_p;
                                 }
                                 if new_h < min_h_p {
-                                    if matches!(direction, ResizeDirection::Top | ResizeDirection::TopLeft | ResizeDirection::TopRight) {
+                                    if matches!(
+                                        direction,
+                                        ResizeDirection::Top
+                                            | ResizeDirection::TopLeft
+                                            | ResizeDirection::TopRight
+                                    ) {
                                         new_y = current_state.y + (current_state.height - min_h_p);
                                     }
-                                    new_h = min_h_p; 
+                                    new_h = min_h_p;
                                 }
 
                                 resize_start_pos.set(Some((mouse_x, mouse_y)));
-                                
+
                                 let mut s = current_state.clone();
                                 s.x = new_x;
                                 s.y = new_y;
@@ -426,7 +466,13 @@ pub fn window_widget(props: &WindowProps) -> Html {
     let width_style = if current_state.is_maximized {
         "98%".to_string()
     } else {
-        format!("{}%", current_state.is_minimized.then(|| 15.0).unwrap_or(current_state.width))
+        format!(
+            "{}%",
+            current_state
+                .is_minimized
+                .then(|| 15.0)
+                .unwrap_or(current_state.width)
+        )
     };
 
     let height_style = if current_state.is_minimized {
@@ -437,7 +483,11 @@ pub fn window_widget(props: &WindowProps) -> Html {
         format!("{}%", current_state.height)
     };
 
-    let display_style = if current_state.is_opened { "flex" } else { "none" };
+    let display_style = if current_state.is_opened {
+        "flex"
+    } else {
+        "none"
+    };
 
     let top_style = if current_state.is_maximized {
         "10%".to_string()

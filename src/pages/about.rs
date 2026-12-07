@@ -1,10 +1,10 @@
+use crate::components::language_context::use_language;
+use crate::components::loading::Loading;
+use crate::components::window::WindowProps;
+use crate::hooks::{FetchState, use_fetch};
+use crate::types::{ContactContent, CountriesContent, Quote, QuotesContent, SimpleTextContent};
 use rand::prelude::*;
 use yew::prelude::*;
-use crate::components::window::WindowProps;
-use crate::components::loading::Loading;
-use crate::hooks::{use_fetch, FetchState};
-use crate::types::{SimpleTextContent, CountriesContent, ContactContent, QuotesContent, Quote};
-use crate::components::language_context::use_language;
 
 // Loaders
 #[function_component(MeLoader)]
@@ -101,25 +101,24 @@ pub fn quote_loader() -> Html {
             || ()
         });
     }
-    
+
     match fetch_state {
         FetchState::Success(_) => {
             if let Some(quote) = &*quote {
-                 html! {
+                html! {
                     <>
                         <p><q>{ quote.text.get(language) }</q></p>
                         <p class="author">{&quote.author}</p>
                     </>
                 }
             } else {
-                 html! { <Loading /> }
+                html! { <Loading /> }
             }
-        },
+        }
         FetchState::Failed(err) => html! { <p style="color: red;">{ err }</p> },
         _ => html! { <Loading /> },
     }
 }
-
 
 pub fn get_photo_window() -> WindowProps {
     WindowProps {

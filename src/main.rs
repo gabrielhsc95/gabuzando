@@ -4,15 +4,15 @@ use web_sys;
 use yew::prelude::*;
 
 mod components;
+mod hooks;
 mod pages;
 mod types;
-mod hooks;
 
 use crate::components::footer::Footer;
 use crate::components::header::Header;
 use crate::components::language_context::LanguageProvider;
 use crate::components::window_manager::{WindowManager, WindowManagerProps};
-use crate::pages::{about, blog, cv, home, projects};
+use crate::pages::{about, blog, cv, home, not_found, projects};
 
 pub fn get_current_path() -> AttrValue {
     AttrValue::from(
@@ -34,15 +34,16 @@ pub fn app() -> Html {
         "/cv" => Some(cv::get_cv_windows()),
         "/projects" => Some(projects::get_projects_windows()),
         path if path.starts_with("/blog") => {
-            let slug = path.strip_prefix("/blog/").filter(|s| !s.is_empty()).map(|s| s.to_string());
+            let slug = path
+                .strip_prefix("/blog/")
+                .filter(|s| !s.is_empty())
+                .map(|s| s.to_string());
             Some(blog::get_blog_windows(slug))
-        },
-        _ => None,
+        }
+        path => Some(vec![not_found::get_page_not_found_window(path.to_string())]),
     };
 
-    let window_manager_props = WindowManagerProps {
-        windows,
-    };
+    let window_manager_props = WindowManagerProps { windows };
 
     html! {
         <LanguageProvider>

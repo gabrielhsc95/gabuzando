@@ -1,5 +1,5 @@
-use yew::prelude::*;
 use crate::types::Language;
+use yew::prelude::*;
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct LanguageContextType {

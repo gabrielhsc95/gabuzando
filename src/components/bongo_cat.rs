@@ -1,15 +1,15 @@
 use gloo_events::EventListener;
 use gloo_timers::callback::Timeout;
-use yew::prelude::*;
 use log::info;
+use yew::prelude::*;
 
 #[function_component(BongoCat)]
 pub fn bongo_cat() -> Html {
     // 0 = both up, 1 = left down, 2 = right down (logic based on user request)
-    
+
     let current_index = use_state(|| 0);
     // Initialize to true so the VALIDATION: first interaction triggers 'else' -> index 2 (Right Down)?
-    // WAIT. 
+    // WAIT.
     // Logic: if *left_was_last_down { 2 } else { 1 }
     // If true -> 2 (Right Down).
     // If false -> 1 (Left Down).
@@ -26,9 +26,12 @@ pub fn bongo_cat() -> Html {
         let current_index = current_index.clone();
         let left_was_last_down = left_was_last_down.clone();
         let timeout_handle = timeout_handle.clone();
-        
+
         Callback::from(move |_| {
-            info!("BongoCat animate triggered. Left was last down: {}", *left_was_last_down);
+            info!(
+                "BongoCat animate triggered. Left was last down: {}",
+                *left_was_last_down
+            );
             let next_index = if *left_was_last_down { 2 } else { 1 };
             current_index.set(next_index);
             left_was_last_down.set(!*left_was_last_down);
@@ -56,17 +59,17 @@ pub fn bongo_cat() -> Html {
             move || drop(listener)
         });
     }
-    
+
     // Character mapping verification:
     // a: Both Paws UP (Stale state)
     // b: Left Paw DOWN, Right Paw UP
     // c: Left Paw UP, Right Paw DOWN
     // d: Both Paws DOWN
-    
+
     // 0: Stale -> a
     // 1: Left Down -> b
     // 2: Right Down -> c
-    
+
     let cat = match *current_index {
         0 => "bc",
         1 => "ba",

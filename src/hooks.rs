@@ -27,10 +27,15 @@ where
                         if resp.ok() {
                             match resp.json::<T>().await {
                                 Ok(json) => state.set(FetchState::Success(json)),
-                                Err(e) => state.set(FetchState::Failed(format!("Parse error: {}", e))),
+                                Err(e) => {
+                                    state.set(FetchState::Failed(format!("Parse error: {}", e)))
+                                }
                             }
                         } else {
-                            state.set(FetchState::Failed(format!("Fetch error: {}", resp.status_text())));
+                            state.set(FetchState::Failed(format!(
+                                "Fetch error: {}",
+                                resp.status_text()
+                            )));
                         }
                     }
                     Err(e) => state.set(FetchState::Failed(format!("Network error: {}", e))),

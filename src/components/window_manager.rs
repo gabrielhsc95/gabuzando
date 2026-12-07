@@ -1,8 +1,8 @@
-use yew::prelude::*;
 use log::info;
 use std::collections::HashMap;
+use yew::prelude::*;
 
-use crate::components::window::{WindowProps, WindowWidget, WindowState};
+use crate::components::window::{WindowProps, WindowState, WindowWidget};
 
 #[derive(Properties, PartialEq)]
 pub struct WindowManagerProps {
@@ -88,18 +88,22 @@ pub fn window_manager(props: &WindowManagerProps) -> Html {
             let mut windows = (*extra_windows).clone();
             let count = windows.len() as f64;
             let mut w = window.clone();
-            
+
             // Offset logic
             w.x += (count + 1.0) * 20.0; // Increased offset (20px) to be more visible
             w.y += (count + 1.0) * 20.0;
-            
+
             // Simple bound check to keep it somewhat on screen (optional)
-            if w.x > 80.0 { w.x = 20.0; }
-            if w.y > 80.0 { w.y = 20.0; }
+            if w.x > 80.0 {
+                w.x = 20.0;
+            }
+            if w.y > 80.0 {
+                w.y = 20.0;
+            }
 
             let id = *next_id;
             next_id.set(id + 1);
-            
+
             windows.push(KeyedWindow { id, props: w });
             extra_windows.set(windows);
             close_menu.emit(());
@@ -121,20 +125,21 @@ pub fn window_manager(props: &WindowManagerProps) -> Html {
         }
     };
 
-    info!("WindowManager rendering with {} static + {} dynamic windows", 
-        props.windows.as_ref().map(|v| v.len()).unwrap_or(0), 
+    info!(
+        "WindowManager rendering with {} static + {} dynamic windows",
+        props.windows.as_ref().map(|v| v.len()).unwrap_or(0),
         extra_windows.len()
     );
 
     html! {
-        <div 
+        <div
             style="width: 100vw; height: 100vh; position: fixed; top: 0; left: 0; overflow: hidden;"
             onclick={on_background_click}
         >
             { for all_windows.iter().map(|(key, w_props)| {
 
                 let state = window_states.get(key).cloned();
-                
+
                 let on_state_change = {
                     let on_window_state_change = on_window_state_change.clone();
                     let key = key.clone();
@@ -143,25 +148,25 @@ pub fn window_manager(props: &WindowManagerProps) -> Html {
                     })
                 };
 
-                html! { 
+                html! {
                     <div key={key.clone()} onclick={Callback::from(|e: MouseEvent| e.stop_propagation())}>
-                        <WindowWidget state={state} on_state_change={on_state_change} ..w_props.clone() /> 
+                        <WindowWidget state={state} on_state_change={on_state_change} ..w_props.clone() />
                     </div>
                 }
             }) }
 
             if let Some(menu_state) = &*context_menu {
-                <div 
+                <div
                     style={format!("position: absolute; top: {}px; left: {}px; background: #252525; border: 1px solid #444; box-shadow: 0 4px 6px rgba(0,0,0,0.3); z-index: 1000; min-width: 160px; color: #eeeeee; border-radius: 4px;", menu_state.y, menu_state.x)}
                     onclick={Callback::from(|e: MouseEvent| e.stop_propagation())}
                 >
                     { for ["home", "cv", "projects", "blog", "about", "extra"].iter().map(|cat| {
                         let cat = (*cat).to_string();
                         let is_hovered = hovered_category.as_ref() == Some(&cat);
-                        
+
                         html! {
-                            <div 
-                                class="menu-item" 
+                            <div
+                                class="menu-item"
                                 onmouseenter={
                                     let handle_mouseenter = handle_mouseenter.clone();
                                     let cat = cat.clone();
@@ -171,7 +176,7 @@ pub fn window_manager(props: &WindowManagerProps) -> Html {
                             >
                                 {to_title_case(&cat)}
                                 <span>{"›"}</span>
-                                
+
                                 { if is_hovered {
                                     html! {
                                         <div style="position: absolute; left: 100%; top: 0; background: #252525; border: 1px solid #444; box-shadow: 0 4px 6px rgba(0,0,0,0.3); min-width: 160px; color: #eeeeee; border-radius: 4px;">
@@ -234,8 +239,8 @@ pub fn window_manager(props: &WindowManagerProps) -> Html {
                                                     "projects" => html! {
                                                         <>
                                                             { for [
-                                                                "crustacean-capital", "gabuzando", "cinema-city", "logfire-rust", 
-                                                                "tictactoe", "live-bootcamp-project", "mentor_xmercury", "mentor_xlunar", "placeholder_1"
+                                                                "crustacean-capital", "gabuzando", "cinema-city", "logfire-rust",
+                                                                "tictactoe", "live-bootcamp-project", "mentor_xmercury", "mentor_xlunar", "monty"
                                                             ].iter().map(|id| {
                                                                 let id = (*id).to_string();
                                                                 html! {

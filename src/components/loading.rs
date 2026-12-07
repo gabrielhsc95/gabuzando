@@ -4,7 +4,7 @@ use yew::prelude::*;
 #[function_component(Loading)]
 pub fn loading() -> Html {
     let dots = use_state(|| "...");
-    
+
     {
         let dots = dots.clone();
         use_effect_with((), move |_| {
@@ -18,7 +18,7 @@ pub fn loading() -> Html {
                 };
                 dots.set(next);
             });
-            
+
             move || drop(interval)
         });
     }
