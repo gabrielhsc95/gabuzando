@@ -1,0 +1,331 @@
+<!-- Snippet incorporável: Convite de Aniversário - Arena Pixel (LVL 32) -->
+<article class="bday-invite" aria-labelledby="bday-title">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+        .bday-invite {
+            --arcade-cyan: #00f0ff;
+            --arcade-magenta: #ff2a85;
+            --arcade-violet: #9d4edd;
+            --arcade-amber: #ffb703;
+            --arcade-mint: #06d6a0;
+            --invite-muted: color-mix(in srgb, currentColor 76%, transparent);
+
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            text-align: left;
+            background: transparent;
+            color: inherit;
+            font-family: 'VT323', monospace;
+            line-height: 1.60;
+            font-size: 1.60rem;
+            position: relative;
+        }
+
+        .bday-invite * {
+            box-sizing: border-box;
+        }
+
+        /* Editorial Blog Header with Pixel Arcade Flair */
+        .bday-invite header {
+            margin-bottom: 2.75rem;
+            padding-bottom: 2rem;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            position: relative;
+        }
+
+        .bday-invite header::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            margin: 18px 0 0 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--arcade-cyan), var(--arcade-magenta), var(--arcade-amber), transparent);
+            box-shadow: 0 0 14px color-mix(in srgb, var(--arcade-magenta) 45%, transparent);
+        }
+
+        .bday-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            color: var(--arcade-cyan);
+            text-shadow: 0 0 10px color-mix(in srgb, var(--arcade-cyan) 45%, transparent);
+            margin-bottom: 1.15rem;
+        }
+
+        .bday-kicker-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--arcade-magenta);
+            box-shadow: 0 0 8px var(--arcade-magenta);
+            display: inline-block;
+            animation: bdayPulse 1.6s infinite ease-in-out;
+        }
+
+        @keyframes bdayPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.35); opacity: 0.65; }
+        }
+
+        .bday-invite h2 {
+            margin: 0 0 1rem 0;
+            font-family: 'Press Start 2P', monospace;
+            font-size: clamp(1.38rem, 3.52vw, 2.04rem);
+            font-weight: 400;
+            line-height: 1.5;
+            letter-spacing: 0.02em;
+            background: linear-gradient(120deg, var(--arcade-cyan) 0%, var(--arcade-violet) 48%, var(--arcade-magenta) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .bday-invite .bday-subtitle {
+            margin: 0;
+            font-family: 'VT323', monospace;
+            font-size: 1.71rem;
+            line-height: 1.4;
+            color: var(--invite-muted);
+            font-weight: 400;
+        }
+
+        /* Blog Post Sections */
+        .bday-invite section {
+            margin-bottom: 2.6rem;
+            padding-left: 1.15rem;
+            border-left: 3px solid var(--section-accent, var(--arcade-violet));
+            transition: border-color 0.25s ease;
+        }
+
+        .bday-invite section.sec-location { --section-accent: var(--arcade-cyan); }
+        .bday-invite section.sec-date     { --section-accent: var(--arcade-amber); }
+        .bday-invite section.sec-tickets  { --section-accent: var(--arcade-magenta); }
+        .bday-invite section.sec-gifts    { --section-accent: var(--arcade-mint); }
+
+        .bday-section-tag {
+            display: block;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.64rem;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            color: var(--section-accent);
+            margin-bottom: 0.6rem;
+            opacity: 0.92;
+        }
+
+        .bday-invite h3 {
+            margin: 0 0 0.85rem 0;
+            font-family: 'Press Start 2P', monospace;
+            font-size: clamp(1.01rem, 2.42vw, 1.27rem);
+            font-weight: 400;
+            letter-spacing: 0.03em;
+            line-height: 1.55;
+        }
+
+        .bday-invite p {
+            margin: 0 0 1rem 0;
+        }
+
+        .bday-invite p:last-child {
+            margin-bottom: 0;
+        }
+
+        .bday-invite strong {
+            font-weight: 400;
+            color: var(--arcade-amber);
+        }
+
+        .bday-invite a {
+            color: var(--arcade-cyan);
+            text-decoration: none;
+            border-bottom: 2px solid color-mix(in srgb, var(--arcade-cyan) 45%, transparent);
+            transition: color 0.2s ease, border-color 0.2s ease, text-shadow 0.2s ease;
+        }
+
+        .bday-invite a:hover {
+            color: var(--arcade-magenta);
+            border-bottom-color: var(--arcade-magenta);
+            text-shadow: 0 0 10px color-mix(in srgb, var(--arcade-magenta) 35%, transparent);
+        }
+
+        /* Address & Map Link */
+        .bday-address {
+            font-style: normal;
+            margin-top: 0.5rem;
+            color: var(--invite-muted);
+            font-size: 1.49rem;
+        }
+
+        .bday-location-actions {
+            margin-top: 0.75rem;
+        }
+
+        .bday-map-link {
+            font-size: 1.43rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        /* Ticket Prices Highlight */
+        .bday-price-highlight {
+            color: var(--arcade-magenta);
+        }
+
+        /* Crisp Arcade-Bordered QR Code Square */
+        .bday-qr-wrapper {
+            margin: 1.5rem 0 0.5rem 0;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+            gap: 0.65rem;
+        }
+
+        .bday-qr-frame {
+            padding: 8px;
+            background: linear-gradient(135deg, var(--arcade-cyan), var(--arcade-magenta), var(--arcade-amber));
+            box-shadow: 0 8px 24px color-mix(in srgb, var(--arcade-magenta) 25%, transparent);
+            display: block;
+            width: 200px;
+            height: 200px;
+            object-fit: contain;
+        }
+
+        .bday-qr-caption {
+            font-family: 'VT323', monospace;
+            font-size: 1.38rem;
+            text-align: left;
+            color: var(--invite-muted);
+            letter-spacing: 0.03em;
+        }
+
+        /* Editorial Footer */
+        .bday-invite footer {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            text-align: left;
+            position: relative;
+            font-family: 'VT323', monospace;
+            font-size: 1.65rem;
+            color: var(--invite-muted);
+        }
+
+        .bday-invite footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 140px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--arcade-mint), transparent);
+        }
+
+        .bday-footer-badge {
+            display: inline-block;
+            margin-top: 0.65rem;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.68rem;
+            color: var(--arcade-mint);
+            letter-spacing: 0.07em;
+        }
+
+        @media (max-width: 520px) {
+            .bday-invite section {
+                padding-left: 0.9rem;
+            }
+            .bday-kicker {
+                font-size: 0.64rem;
+            }
+            .bday-invite h2 {
+                font-size: 1.21rem;
+            }
+            .bday-invite h3 {
+                font-size: 0.94rem;
+            }
+        }
+    </style>
+
+    <header>
+        <div class="bday-kicker">
+            <span class="bday-kicker-dot" aria-hidden="true"></span>
+            <span>LEVEL UP! • LVL 32 • 03 DE JANEIRO</span>
+        </div>
+        <h2 id="bday-title">Desbloqueando o LVL 32 na Arena Pixel!</h2>
+        <p class="bday-subtitle">
+            Um convite especial para comemorar meus 32 anos passando o dia jogando, dando risada e celebrando juntos — no melhor clima arcade de São Paulo.
+        </p>
+    </header>
+
+    <section class="sec-location">
+        <span class="bday-section-tag">Stage 01 // Local</span>
+        <h3>Onde vai rolar</h3>
+        <p>
+            A comemoração vai acontecer na <a href="https://arenapixel.com.br/" target="_blank" rel="noopener noreferrer">Arena Pixel</a>, um espaço incrível recheado de fliperamas, consoles clássicos e nostalgia para a gente jogar à vontade.
+        </p>
+        <address class="bday-address">
+            Rua Girassol, 925 – Vila Madalena<br>
+            São Paulo - SP
+        </address>
+        <div class="bday-location-actions">
+            <a class="bday-map-link" href="https://www.google.com/maps/search/?api=1&query=Rua+Girassol+925+Vila+Madalena+Sao+Paulo+SP" target="_blank" rel="noopener noreferrer">
+                Abrir no Google Maps →
+            </a>
+        </div>
+    </section>
+
+    <section class="sec-date">
+        <span class="bday-section-tag">Stage 02 // Data &amp; Horário</span>
+        <h3>Dia 03 de janeiro (horário flexível)</h3>
+        <p>
+            Marca aí na agenda: será no dia <strong>03 de janeiro</strong>. O horário exato ainda não está fechado — vamos combinar o melhor período juntos assim que o pessoal confirmar presença e fizer o pagamento do ingresso.
+        </p>
+        <p>
+            Pode confirmar sem receio: se o horário que fecharmos acabar não dando certo para você, <strong>eu devolvo o seu dinheiro</strong> na hora, sem burocracia.
+        </p>
+    </section>
+
+    <section class="sec-tickets">
+        <span class="bday-section-tag">Stage 03 // Insert Coin</span>
+        <h3>Ingressos e pagamento</h3>
+        <p>
+            Para garantir a sua entrada com a galera, os valores são
+            <span class="bday-price-highlight">R$ 50,00 (Inteira) e R$ 25,00 (Meia)</span>.
+        </p>
+        <p>
+            O QR Code para fazer o pagamento vai aparecer logo abaixo:
+        </p>
+
+        <div class="bday-qr-wrapper">
+            <img
+                src="/images/pix.png"
+                alt="QR Code para pagamento do ingresso"
+                class="bday-qr-frame"
+            >
+            <span class="bday-qr-caption">Escaneie para garantir sua entrada</span>
+        </div>
+    </section>
+
+    <section class="sec-gifts">
+        <span class="bday-section-tag">Bonus Stage // Presentes</span>
+        <h3>Não precisa levar presente!</h3>
+        <p>
+            Sério mesmo: não precisa se preocupar com presente nenhum. Ter você lá comigo nesse dia já é mais do que suficiente.
+        </p>
+    </section>
+
+    <footer>
+        <div>Te espero lá no dia 03 de janeiro!</div>
+        <div class="bday-footer-badge">PRESS START FOR LVL 32</div>
+    </footer>
+</article>

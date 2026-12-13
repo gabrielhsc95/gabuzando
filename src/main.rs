@@ -12,7 +12,7 @@ use crate::components::footer::Footer;
 use crate::components::header::Header;
 use crate::components::language_context::LanguageProvider;
 use crate::components::window_manager::{WindowManager, WindowManagerProps};
-use crate::pages::{about, blog, cv, home, not_found, projects};
+use crate::pages::{about, blog, cv, home, not_found, projects, special};
 
 pub fn get_current_path() -> AttrValue {
     AttrValue::from(
@@ -33,6 +33,7 @@ pub fn app() -> Html {
         "/about" => Some(about::get_about_windows()),
         "/cv" => Some(cv::get_cv_windows()),
         "/projects" => Some(projects::get_projects_windows()),
+        "/bday" => Some(vec![special::get_html_window("bday.html")]),
         path if path.starts_with("/blog") => {
             let slug = path
                 .strip_prefix("/blog/")
