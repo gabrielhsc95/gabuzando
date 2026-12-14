@@ -18,8 +18,8 @@
             background: transparent;
             color: inherit;
             font-family: 'VT323', monospace;
-            line-height: 1.60;
-            font-size: 1.60rem;
+            line-height: 1.5;
+            font-size: 28px;
             position: relative;
         }
 
@@ -29,8 +29,8 @@
 
         /* Editorial Blog Header with Pixel Arcade Flair */
         .bday-invite header {
-            margin-bottom: 2.75rem;
-            padding-bottom: 2rem;
+            margin-bottom: 48px;
+            padding-bottom: 36px;
             text-align: left;
             display: flex;
             flex-direction: column;
@@ -43,7 +43,7 @@
             position: absolute;
             left: 0;
             bottom: 0;
-            margin: 18px 0 0 0;
+            margin: 20px 0 0 0;
             width: 100%;
             height: 3px;
             background: linear-gradient(90deg, var(--arcade-cyan), var(--arcade-magenta), var(--arcade-amber), transparent);
@@ -53,19 +53,21 @@
         .bday-kicker {
             display: inline-flex;
             align-items: center;
-            gap: 0.65rem;
+            gap: 12px;
             font-family: 'Press Start 2P', monospace;
-            font-size: 0.75rem;
-            letter-spacing: 0.09em;
+            font-size: 13px;
+            line-height: 1.6;
+            letter-spacing: 1px;
             text-transform: uppercase;
             color: var(--arcade-cyan);
             text-shadow: 0 0 10px color-mix(in srgb, var(--arcade-cyan) 45%, transparent);
-            margin-bottom: 1.15rem;
+            margin-bottom: 20px;
         }
 
         .bday-kicker-dot {
-            width: 8px;
-            height: 8px;
+            width: 10px;
+            height: 10px;
+            flex-shrink: 0;
             background: var(--arcade-magenta);
             box-shadow: 0 0 8px var(--arcade-magenta);
             display: inline-block;
@@ -78,12 +80,12 @@
         }
 
         .bday-invite h2 {
-            margin: 0 0 1rem 0;
+            margin: 0 0 18px 0;
             font-family: 'Press Start 2P', monospace;
-            font-size: clamp(1.38rem, 3.52vw, 2.04rem);
+            font-size: 30px;
             font-weight: 400;
-            line-height: 1.5;
-            letter-spacing: 0.02em;
+            line-height: 1.55;
+            letter-spacing: 0.5px;
             background: linear-gradient(120deg, var(--arcade-cyan) 0%, var(--arcade-violet) 48%, var(--arcade-magenta) 100%);
             -webkit-background-clip: text;
             background-clip: text;
@@ -93,17 +95,17 @@
         .bday-invite .bday-subtitle {
             margin: 0;
             font-family: 'VT323', monospace;
-            font-size: 1.71rem;
-            line-height: 1.4;
+            font-size: 30px;
+            line-height: 1.42;
             color: var(--invite-muted);
             font-weight: 400;
         }
 
         /* Blog Post Sections */
         .bday-invite section {
-            margin-bottom: 2.6rem;
-            padding-left: 1.15rem;
-            border-left: 3px solid var(--section-accent, var(--arcade-violet));
+            margin-bottom: 48px;
+            padding-left: 20px;
+            border-left: 4px solid var(--section-accent, var(--arcade-violet));
             transition: border-color 0.25s ease;
         }
 
@@ -115,25 +117,28 @@
         .bday-section-tag {
             display: block;
             font-family: 'Press Start 2P', monospace;
-            font-size: 0.64rem;
-            letter-spacing: 0.09em;
+            font-size: 12px;
+            line-height: 1.5;
+            letter-spacing: 1px;
             text-transform: uppercase;
             color: var(--section-accent);
-            margin-bottom: 0.6rem;
+            margin-bottom: 12px;
             opacity: 0.92;
         }
 
         .bday-invite h3 {
-            margin: 0 0 0.85rem 0;
+            margin: 0 0 16px 0;
             font-family: 'Press Start 2P', monospace;
-            font-size: clamp(1.01rem, 2.42vw, 1.27rem);
+            font-size: 21px;
             font-weight: 400;
-            letter-spacing: 0.03em;
-            line-height: 1.55;
+            letter-spacing: 0.5px;
+            line-height: 1.6;
         }
 
         .bday-invite p {
-            margin: 0 0 1rem 0;
+            margin: 0 0 18px 0;
+            font-size: 28px;
+            line-height: 1.5;
         }
 
         .bday-invite p:last-child {
@@ -161,20 +166,21 @@
         /* Address & Map Link */
         .bday-address {
             font-style: normal;
-            margin-top: 0.5rem;
+            margin-top: 10px;
             color: var(--invite-muted);
-            font-size: 1.49rem;
+            font-size: 27px;
+            line-height: 1.45;
         }
 
         .bday-location-actions {
-            margin-top: 0.75rem;
+            margin-top: 14px;
         }
 
         .bday-map-link {
-            font-size: 1.43rem;
+            font-size: 27px;
             display: inline-flex;
             align-items: center;
-            gap: 0.35rem;
+            gap: 8px;
         }
 
         /* Ticket Prices Highlight */
@@ -184,12 +190,12 @@
 
         /* Crisp Arcade-Bordered QR Code Square */
         .bday-qr-wrapper {
-            margin: 1.5rem 0 0.5rem 0;
+            margin: 28px 0 10px 0;
             display: flex;
             flex-direction: column;
             align-items: flex-start;
             text-align: left;
-            gap: 0.65rem;
+            gap: 12px;
         }
 
         .bday-qr-frame {
@@ -197,27 +203,27 @@
             background: linear-gradient(135deg, var(--arcade-cyan), var(--arcade-magenta), var(--arcade-amber));
             box-shadow: 0 8px 24px color-mix(in srgb, var(--arcade-magenta) 25%, transparent);
             display: block;
-            width: 200px;
-            height: 200px;
+            width: 220px;
+            height: 220px;
             object-fit: contain;
         }
 
         .bday-qr-caption {
             font-family: 'VT323', monospace;
-            font-size: 1.38rem;
+            font-size: 24px;
             text-align: left;
             color: var(--invite-muted);
-            letter-spacing: 0.03em;
+            letter-spacing: 0.4px;
         }
 
         /* Editorial Footer */
         .bday-invite footer {
-            margin-top: 3rem;
-            padding-top: 1.5rem;
+            margin-top: 52px;
+            padding-top: 28px;
             text-align: left;
             position: relative;
             font-family: 'VT323', monospace;
-            font-size: 1.65rem;
+            font-size: 29px;
             color: var(--invite-muted);
         }
 
@@ -226,32 +232,57 @@
             position: absolute;
             top: 0;
             left: 0;
-            width: 140px;
-            height: 2px;
+            width: 160px;
+            height: 3px;
             background: linear-gradient(90deg, var(--arcade-mint), transparent);
         }
 
         .bday-footer-badge {
             display: inline-block;
-            margin-top: 0.65rem;
+            margin-top: 12px;
             font-family: 'Press Start 2P', monospace;
-            font-size: 0.68rem;
+            font-size: 13px;
             color: var(--arcade-mint);
-            letter-spacing: 0.07em;
+            letter-spacing: 1px;
         }
 
         @media (max-width: 520px) {
+            .bday-invite {
+                font-size: 26px;
+            }
             .bday-invite section {
-                padding-left: 0.9rem;
+                padding-left: 16px;
             }
             .bday-kicker {
-                font-size: 0.64rem;
+                font-size: 11px;
             }
             .bday-invite h2 {
-                font-size: 1.21rem;
+                font-size: 22px;
+            }
+            .bday-invite .bday-subtitle {
+                font-size: 27px;
+            }
+            .bday-section-tag {
+                font-size: 11px;
             }
             .bday-invite h3 {
-                font-size: 0.94rem;
+                font-size: 17px;
+            }
+            .bday-invite p {
+                font-size: 26px;
+            }
+            .bday-address,
+            .bday-map-link {
+                font-size: 25px;
+            }
+            .bday-qr-caption {
+                font-size: 23px;
+            }
+            .bday-invite footer {
+                font-size: 27px;
+            }
+            .bday-footer-badge {
+                font-size: 11px;
             }
         }
     </style>
