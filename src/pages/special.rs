@@ -34,7 +34,7 @@ pub fn html_loader(props: &HTMLLoaderProps) -> Html {
     }
 }
 
-pub fn get_html_window(file: &str) -> WindowProps {
+pub fn get_bday_window(file: &str) -> WindowProps {
     let file_path = format!("/text/html/{}", file);
     WindowProps {
         title: AttrValue::from("bday"),
@@ -45,6 +45,22 @@ pub fn get_html_window(file: &str) -> WindowProps {
         y: 7.5,
         width: 95.0,
         height: 85.0,
+        buffer: 20.0,
+        ..Default::default()
+    }
+}
+
+pub fn get_gift_window(file: &str) -> WindowProps {
+    let file_path = format!("/text/html/{}", file);
+    WindowProps {
+        title: AttrValue::from("gift"),
+        content: yew::html::ChildrenRenderer::new(vec![html! {
+            <HtmlLoader file_path={file_path.to_string()}/>
+        }]),
+        x: 30.0,
+        y: 20.0,
+        width: 55.0,
+        height: 70.0,
         buffer: 20.0,
         ..Default::default()
     }
